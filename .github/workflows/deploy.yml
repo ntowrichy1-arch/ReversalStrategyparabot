@@ -18,6 +18,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check Cloudflare secret
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN is available"
+          else
+            echo "CLOUDFLARE_API_TOKEN is MISSING"
+            exit 1
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
       - name: Deploy to Cloudflare
         run: npx wrangler@4.174.0 deploy
         env:
