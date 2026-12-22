@@ -641,6 +641,58 @@ Waiting for a new reversal dot on a completed candle.`
     return;
   }
 
+  if (command === "/psartest") {
+    const symbol = normalizeSymbol(parts[1]);
+    const timeframe = String(parts[2] || "").toUpperCase();
+
+    if (!symbol || !TIMEFRAMES[timeframe]) {
+      await sendTelegram(
+        env,
+        chatId,
+        "Usage: /psartest EURUSD 1H"
+      );
+      return;
+    }
+
+    const candles = await getCandles(symbol, timeframe);
+    const psar = parabolicSAR(candles, 0.02, 0.2);
+
+    let reversals = 0;
+    let buys = 0;
+    let sells = 0;
+
+    for (let i = 2; i < psar.direction.length; i++) {
+      const prev = psar.direction[i - 1];
+      const curr = psar.direction[i];
+
+      if (prev === -1 && curr === 1) {
+        reversals++;
+        buys++;
+      }
+
+      if (prev === 1 && curr === -1) {
+        reversals++;
+        sells++;
+      }
+    }
+
+    await sendTelegram(
+      env,
+      chatId,
+      `🔎 PSAR TEST
+
+Asset: ${symbol}
+Timeframe: ${timeframe}
+Candles: ${candles.length}
+
+PSAR reversals found: ${reversals}
+BUY reversals: ${buys}
+SELL reversals: ${sells}`
+    );
+
+    return;
+  }
+
   await sendTelegram(
     env,
     chatId,
