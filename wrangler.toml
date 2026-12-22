@@ -1,0 +1,11 @@
+name = "ReversalStrategyparabot"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "reversal-strategy-para-db"
+database_id = "c4d597dd-e530-4b70-8280-a6f6e57214a6"
