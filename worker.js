@@ -513,7 +513,9 @@ Price: ${formatPrice(result.price)}
 
 No new Parabolic SAR reversal dot on the latest completed candle.
 
-PSAR: ${formatPrice(result.sar)}`
+PSAR: ${formatPrice(result.sar)}
+Previous direction: ${result.previousDirection}
+Current direction: ${result.currentDirection}`
       );
     }
 
